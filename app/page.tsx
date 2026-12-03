@@ -7,12 +7,36 @@ import { routeTotals, estimateFare } from "../lib/fare";
 
 const graph = buildGraph();
 const nameOf = Object.fromEntries(stations.map((s) => [s.id, s.name]));
-
+const text = {
+  en: {
+    title: "Tokyo Route Planner",
+    fastest: "Fastest",
+    shortest: "Shortest",
+    min: "min",
+    stops: "stops",
+    note: "estimated fare, demo data",
+    pick: "Pick two different stations.",
+  },
+  ja: {
+    title: "東京ルートプランナー",
+    fastest: "最速",
+    shortest: "最短",
+    min: "分",
+    stops: "駅",
+    note: "概算運賃(デモデータ)",
+    pick: "異なる2つの駅を選んでください。",
+  },
+};
 
 export default function Home() {
   const [from, setFrom] = useState("shinjuku");
   const [to, setTo] = useState("tokyo");
   const [mode, setMode] = useState("min");
+  const [lang, setLang] = useState("en");
+  const t = lang === "ja" ? text.ja : text.en;
+  const nameOf = Object.fromEntries(
+    stations.map((s) => [s.id, lang === "ja" ? s.ja : s.name])
+  );
 
   function swap() {
     setFrom(to);
@@ -25,7 +49,20 @@ export default function Home() {
 
   return (
     <main className="max-w-xl mx-auto mt-4 p-6 bg-green-500 rounded-lg shadow-md">
-      <h1 className="text-2xl font-bold mb-6">Tokyo Route Planner</h1>
+
+      
+      {/* <h1 className="text-2xl font-bold mb-6">Tokyo Route Planner</h1> */}
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-2xl font-bold">{t.title}</h1>
+        <button
+          onClick={() => setLang(lang === "en" ? "ja" : "en")}
+          className="border rounded px-3 py-1"
+        >
+          {lang === "en" ? "日本語" : "English"}
+        </button>
+      </div>
+
+
 
       <div className="flex gap-2 items-center">
         <select
@@ -35,7 +72,8 @@ export default function Home() {
         >
           {stations.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.name} ({s.ja})
+              {/* {s.name} ({s.ja}) */}
+              {nameOf[s.id]}
             </option>
           ))}
         </select>
@@ -61,25 +99,28 @@ export default function Home() {
     onClick={() => setMode("min")}
     className={`border rounded px-3 py-1 ${mode === "min" ? "bg-green-700 text-white" : ""}`}
   >
-    Fastest
+    {/* Fastest */}
+    {t.fastest}
   </button>
   <button
     onClick={() => setMode("km")}
     className={`border rounded px-3 py-1 ${mode === "km" ? "bg-green-700 text-white" : ""}`}
   >
-    Shortest
+    {/* Shortest */}
+    {t.shortest}
   </button>
 </div>
 
       {result && totals ? (
         <div className="mt-6 border rounded p-4">
           <div className="flex justify-between text-lg font-semibold">
-            <span>{totals.min} min</span>
-            <span>{result.path.length - 1} stops</span>
-            <span>¥{estimateFare(totals.km)}</span>
+            <span>{totals.min} {t.min}</span>
+            <span>{result.path.length - 1} {t.stops}</span>
+            <span>{estimateFare(totals.km)}</span>
           </div>
                 <p className="text-sm opacity-70">
-                  {totals.km} km · estimated fare, demo data
+                  {/* {totals.km} km · estimated fare, demo data */}
+                  {totals.km} km · {t.note}
                 </p>
           <ol className="mt-4 border-l-2 pl-4 space-y-2">
             {result.path.map((id) => (
@@ -88,7 +129,7 @@ export default function Home() {
           </ol>
         </div>
       ) : (
-            <p className="mt-6">Pick two different stations.</p>
+            <p className="mt-6">{t.pick}</p>
     )}
 
     </main>
