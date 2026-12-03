@@ -1,0 +1,42 @@
+{
+  "stations": [
+    { "id": "tokyo", "name": "Tokyo", "ja": "東京" },
+    { "id": "kanda", "name": "Kanda", "ja": "神田" },
+    { "id": "ochanomizu", "name": "Ochanomizu", "ja": "御茶ノ水" },
+    { "id": "yotsuya", "name": "Yotsuya", "ja": "四ツ谷" },
+    { "id": "shinjuku", "name": "Shinjuku", "ja": "新宿" },
+    { "id": "nakano", "name": "Nakano", "ja": "中野" },
+    { "id": "koenji", "name": "Koenji", "ja": "高円寺" },
+    { "id": "ogikubo", "name": "Ogikubo", "ja": "荻窪" },
+    { "id": "kichijoji", "name": "Kichijoji", "ja": "吉祥寺" },
+    { "id": "mitaka", "name": "Mitaka", "ja": "三鷹" },
+    { "id": "kokubunji", "name": "Kokubunji", "ja": "国分寺" },
+    { "id": "tachikawa", "name": "Tachikawa", "ja": "立川" },
+    { "id": "hachioji", "name": "Hachioji", "ja": "八王子" },
+    { "id": "yoyogi", "name": "Yoyogi", "ja": "代々木" },
+    { "id": "harajuku", "name": "Harajuku", "ja": "原宿" },
+    { "id": "shibuya", "name": "Shibuya", "ja": "渋谷" },
+    { "id": "ebisu", "name": "Ebisu", "ja": "恵比寿" },
+    { "id": "shinagawa", "name": "Shinagawa", "ja": "品川" }
+  ],
+  "edges": [
+    { "from": "tokyo", "to": "kanda", "km": 1.3, "min": 2, "line": "Chuo" },
+    { "from": "kanda", "to": "ochanomizu", "km": 1.3, "min": 2, "line": "Chuo" },
+    { "from": "ochanomizu", "to": "yotsuya", "km": 4.0, "min": 6, "line": "Chuo" },
+    { "from": "yotsuya", "to": "shinjuku", "km": 3.7, "min": 5, "line": "Chuo" },
+    { "from": "shinjuku", "to": "nakano", "km": 4.4, "min": 5, "line": "Chuo" },
+    { "from": "nakano", "to": "koenji", "km": 2.0, "min": 3, "line": "Chuo" },
+    { "from": "koenji", "to": "ogikubo", "km": 3.6, "min": 5, "line": "Chuo" },
+    { "from": "ogikubo", "to": "kichijoji", "km": 3.9, "min": 5, "line": "Chuo" },
+    { "from": "kichijoji", "to": "mitaka", "km": 1.8, "min": 3, "line": "Chuo" },
+    { "from": "mitaka", "to": "kokubunji", "km": 5.9, "min": 8, "line": "Chuo" },
+    { "from": "kokubunji", "to": "tachikawa", "km": 5.6, "min": 7, "line": "Chuo" },
+    { "from": "tachikawa", "to": "hachioji", "km": 9.9, "min": 12, "line": "Chuo" },
+    { "from": "shinjuku", "to": "yoyogi", "km": 0.7, "min": 2, "line": "Yamanote" },
+    { "from": "yoyogi", "to": "harajuku", "km": 1.5, "min": 2, "line": "Yamanote" },
+    { "from": "harajuku", "to": "shibuya", "km": 1.5, "min": 3, "line": "Yamanote" },
+    { "from": "shibuya", "to": "ebisu", "km": 1.6, "min": 2, "line": "Yamanote" },
+    { "from": "ebisu", "to": "shinagawa", "km": 5.6, "min": 8, "line": "Yamanote" },
+    { "from": "shinagawa", "to": "tokyo", "km": 6.8, "min": 10, "line": "Yamanote" }
+  ]
+}
