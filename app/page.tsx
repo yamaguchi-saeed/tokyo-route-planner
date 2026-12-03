@@ -89,7 +89,8 @@ export default function Home() {
         >
           {stations.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.name} ({s.ja})
+              {/* {s.name} ({s.ja}) */}
+              {nameOf[s.id]}
             </option>
           ))}
         </select>
