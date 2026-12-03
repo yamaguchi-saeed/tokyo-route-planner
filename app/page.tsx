@@ -3,10 +3,16 @@
 import { useState } from "react";
 import { stations, buildGraph } from "../lib/graph";
 import { dijkstra } from "../lib/dijkstra";
-import { routeTotals, estimateFare } from "../lib/fare";
+import { routeTotals, estimateFare, lineAt } from "../lib/fare";
 
 const graph = buildGraph();
-const nameOf = Object.fromEntries(stations.map((s) => [s.id, s.name]));
+// const lineColor = { Chuo: "#f97316", Yamanote: "#84cc16" };
+function colorFor(line: string) {
+  if (line === "Chuo") return "#f97316";
+  if (line === "Yamanote") return "#84cc16";
+  return "#9ca3af"; // grey fallback for any unknown line
+}
+// const nameOf = Object.fromEntries(stations.map((s) => [s.id, s.name]));
 const text = {
   en: {
     title: "Tokyo Route Planner",
@@ -46,6 +52,7 @@ export default function Home() {
   // const result = from === to ? null : dijkstra(graph, from, to, "min");
   const result = from === to ? null : dijkstra(graph, from, to, mode);
   const totals = result ? routeTotals(graph, result.path) : null;
+  const lines = result ? lineAt(graph, result.path) : null;
 
   return (
     <main className="max-w-xl mx-auto mt-4 p-6 bg-green-500 rounded-lg shadow-md">
@@ -95,43 +102,62 @@ export default function Home() {
           ))}
         </select>
       </div>
-      <div className="mt-4 flex gap-2">
-  <button
-    onClick={() => setMode("min")}
-    className={`border rounded px-3 py-1 ${mode === "min" ? "bg-green-700 text-white" : ""}`}
-  >
-    {/* Fastest */}
-    {t.fastest}
-  </button>
-  <button
-    onClick={() => setMode("km")}
-    className={`border rounded px-3 py-1 ${mode === "km" ? "bg-green-700 text-white" : ""}`}
-  >
-    {/* Shortest */}
-    {t.shortest}
-  </button>
-</div>
 
-      {result && totals ? (
-        <div className="mt-6 border rounded p-4">
-          <div className="flex justify-between text-lg font-semibold">
-            <span>{totals.min} {t.min}</span>
-            <span>{result.path.length - 1} {t.stops}</span>
-            <span>{estimateFare(totals.km)}</span>
-          </div>
+      <div className="mt-4 flex gap-2">
+        <button
+                onClick={() => setMode("min")}
+                className={`border rounded px-3 py-1 ${mode === "min" ? "bg-green-700 text-white" : ""}`}
+        >
+                {/* Fastest */}
+                {t.fastest}
+        </button>
+
+        <button
+                onClick={() => setMode("km")}
+                className={`border rounded px-3 py-1 ${mode === "km" ? "bg-green-700 text-white" : ""}`}
+        >
+                {/* Shortest */}
+                {t.shortest}
+        </button>
+      </div>
+
+
+            {result && totals ? (
+              <div className="mt-6 border rounded p-4">
+                <div className="flex justify-between text-lg font-semibold">
+                  <span>{totals.min} {t.min}</span>
+                  <span>{result.path.length - 1} {t.stops}</span>
+                  <span>{estimateFare(totals.km)}</span>
+                </div>
+
                 <p className="text-sm opacity-70">
                   {/* {totals.km} km · estimated fare, demo data */}
                   {totals.km} km · {t.note}
                 </p>
-          <ol className="mt-4 border-l-2 pl-4 space-y-2">
-            {result.path.map((id) => (
-              <li key={id}>{nameOf[id]}</li>
-            ))}
-          </ol>
-        </div>
-      ) : (
-            <p className="mt-6">{t.pick}</p>
-    )}
+
+                {/* <ol className="mt-4 border-l-2 pl-4 space-y-2">
+                  {result.path.map((id) => (
+                    <li key={id}>{nameOf[id]}</li>
+                  ))}
+                </ol> */}
+                <ol className="mt-4 space-y-2">
+                  {result.path.map((id, i) => (
+                    <li key={id} className="flex items-center gap-3">
+                      <span
+                        className="w-3 h-3 rounded-full"
+                        style={{ backgroundColor: colorFor(lines[i]) }}
+                      />
+                      {nameOf[id]}
+                      <span className="text-xs opacity-60">{lines[i]}</span>
+                    </li>
+                  ))}
+                </ol>
+
+              </div>
+              ) : (
+              <p className="mt-6">{t.pick}</p>
+              )
+            }
 
     </main>
   );
