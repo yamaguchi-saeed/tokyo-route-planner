@@ -42,10 +42,23 @@ export default function Home() {
   const [to, setTo] = useState("tokyo");
   const [mode, setMode] = useState("min");
   const [lang, setLang] = useState("en");
+  const [query, setQuery] = useState("");
+
   const t = lang === "ja" ? text.ja : text.en;
+
   const nameOf = Object.fromEntries(
     stations.map((s) => [s.id, lang === "ja" ? s.ja : s.name])
   );
+  
+  function optionsFor(selectedId: string) {
+    const q = query.trim().toLowerCase();
+      return stations.filter(
+        (s) =>
+          s.id === selectedId ||
+          s.name.toLowerCase().includes(q) ||
+          s.ja.includes(q)
+      );
+    }
 
   function swap() {
     setFrom(to);
@@ -74,14 +87,20 @@ export default function Home() {
       </div>
 
 
-
+      <input
+          className="border rounded p-2 w-full mb-3 text-black"
+          placeholder={lang === "ja" ? "駅を検索…" : "Filter stations…"}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
       <div className="flex gap-2 items-center">
         <select
           className="border rounded p-2 flex-1 bg-white text-black placeholder-gray-500"
           value={from}
           onChange={(e) => setFrom(e.target.value)}
         >
-          {stations.map((s) => (
+          {/* {stations.map((s) => ( */}
+          {optionsFor(from).map((s) => (
             <option key={s.id} value={s.id}>
               {/* {s.name} ({s.ja}) */}
               {nameOf[s.id]}
@@ -98,7 +117,8 @@ export default function Home() {
           value={to}
           onChange={(e) => setTo(e.target.value)}
         >
-          {stations.map((s) => (
+          {/* {stations.map((s) => ( */}
+          {optionsFor(to).map((s) => (
             <option key={s.id} value={s.id}>
               {/* {s.name} ({s.ja}) */}
               {nameOf[s.id]}
