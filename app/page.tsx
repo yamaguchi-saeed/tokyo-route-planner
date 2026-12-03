@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { stations, buildGraph } from "../lib/graph";
 import { dijkstra } from "../lib/dijkstra";
-import { routeTotals, estimateFare, lineAt } from "../lib/fare";
+import { routeTotals, estimateFare, lineAt, stretches } from "../lib/fare";
 
 const graph = buildGraph();
 // const lineColor = { Chuo: "#f97316", Yamanote: "#84cc16" };
@@ -22,6 +22,7 @@ const text = {
     stops: "stops",
     note: "estimated fare, demo data",
     pick: "Pick two different stations.",
+    change: "Change at",
   },
   ja: {
     title: "東京ルートプランナー",
@@ -31,7 +32,9 @@ const text = {
     stops: "駅",
     note: "概算運賃(デモデータ)",
     pick: "異なる2つの駅を選んでください。",
+    change: "乗り換え:",
   },
+
 };
 
 export default function Home() {
@@ -53,6 +56,7 @@ export default function Home() {
   const result = from === to ? null : dijkstra(graph, from, to, mode);
   const totals = result ? routeTotals(graph, result.path) : null;
   const lines = result ? lineAt(graph, result.path) : null;
+  const rides = result ? stretches(graph, result.path) : null;  
 
   return (
     <main className="max-w-xl mx-auto mt-4 p-6 bg-green-500 rounded-lg shadow-md">
@@ -122,7 +126,7 @@ export default function Home() {
       </div>
 
 
-            {result && totals ? (
+            {result && totals && lines && rides ?  (
               <div className="mt-6 border rounded p-4">
                 <div className="flex justify-between text-lg font-semibold">
                   <span>{totals.min} {t.min}</span>
@@ -140,6 +144,27 @@ export default function Home() {
                     <li key={id}>{nameOf[id]}</li>
                   ))}
                 </ol> */}
+
+                <div className="mt-4 space-y-1">
+                  {rides.map((r, i) => (
+                    <div key={i}>
+                      <p className="flex items-center gap-2 font-medium">
+                        <span
+                          className="w-3 h-3 rounded-full"
+                          style={{ backgroundColor: colorFor(r.line) }}
+                        />
+                        {r.line}: {nameOf[r.from]} → {nameOf[r.to]} ({r.hops} {t.stops})
+                      </p>
+                      {i < rides.length - 1 && (
+                        <p className="text-sm opacity-70 ml-5">
+                          {t.change} {nameOf[r.to]}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+
                 <ol className="mt-4 space-y-2">
                   {result.path.map((id, i) => (
                     <li key={id} className="flex items-center gap-3">
